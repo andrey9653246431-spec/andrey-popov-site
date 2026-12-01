@@ -806,6 +806,16 @@
     .other-projects summary { flex-direction: column; align-items: flex-start; }
   }
 </style>
+
+<style id="legal-css">
+.consent-row.legal-invalid{outline:2px solid #f87171;outline-offset:4px;border-radius:8px}
+.legal-consent-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.legal-consent-links a:hover{color:#93c5fd}
+.legal-links-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;opacity:.85;margin-top:10px}
+.legal-links-row a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.legal-full{margin-top:12px!important}
+.legal-full a{color:#93c5fd;text-decoration:underline}
+</style>
 </head>
 <body>
 
@@ -1314,6 +1324,13 @@
       <a href="#contact">Контакты</a>
     </nav>
   </div>
+
+      <div class="legal-links-row" id="legal-links">
+        <a href="/legal/oferta.html" target="_blank" rel="noopener">Публичная оферта</a>
+        <a href="/legal/payment.html" target="_blank" rel="noopener">Оплата и доставка</a>
+        <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>
+        <a href="/legal/consent.html" target="_blank" rel="noopener">Согласие на обработку данных</a>
+      </div>
 </footer>
 
 <script>
