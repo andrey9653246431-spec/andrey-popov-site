@@ -516,11 +516,20 @@
     }
   };
 
-  // Адрес вашего микросервиса автоотправки на почту (email_delivery_server/server.py):
-  // Например: "https://api.popovfinance.ru/api/create-payment"
-  var API_CREATE_PAYMENT_URL = "";
+  // Сервер прямой почтовой выдачи (popov-private-engine → email_delivery_server).
+  // Если сервер развёрнут на другом домене, поменяйте адрес здесь.
+  var API_CREATE_PAYMENT_URL = "https://api.popovfinance.ru/api/create-payment";
 
   var currentKey = 'bundle';
+
+  // Если сервер оплаты недоступен, покупатель не должен остаться без покупки:
+  // уводим его в прямой канал (Telegram) с уже подставленным e-mail.
+  function fallbackToDirectPay(emailVal) {
+    var baseUrl = PRODUCTS[currentKey].payUrl;
+    var sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
+    window.open(baseUrl + sep + 'Email=' + encodeURIComponent(emailVal), '_blank', 'noopener');
+  }
+
   function openCheckout(key) {
     currentKey = key;
     var item = PRODUCTS[key];
@@ -566,8 +575,9 @@
           window.location.href = data.confirmation_url;
           return;
         }
+        fallbackToDirectPay(emailVal);
       } catch (err) {
-        alert('Не удалось соединиться с платёжным шлюзом. Проверьте адрес API или повторите попытку.');
+        fallbackToDirectPay(emailVal);
       } finally {
         btn.disabled = false;
         btn.textContent = 'Перейти к оплате (Карта РФ / СБП)';
@@ -575,10 +585,8 @@
       return;
     }
 
-    // Резервный переход (если используется встроенная отправка цифровых товаров Robokassa / Базиум):
-    var baseUrl = PRODUCTS[currentKey].payUrl;
-    var sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
-    window.open(baseUrl + sep + 'Email=' + encodeURIComponent(emailVal), '_blank', 'noopener');
+    // Резервный переход (если API не подключён):
+    fallbackToDirectPay(emailVal);
   }
 
   if (window.location.search.indexOf('paid=1') !== -1) {
