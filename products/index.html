@@ -565,12 +565,21 @@
       btn.disabled = true;
       btn.textContent = 'Формируем счёт...';
       try {
-        var resp = await fetch(API_CREATE_PAYMENT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ product_key: currentKey, email: emailVal })
-        });
-        var data = await resp.json();
+        // Ждём сервер не дольше 6 секунд: иначе покупатель зависает на сетевом таймауте браузера
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 6000);
+        var resp, data;
+        try {
+          resp = await fetch(API_CREATE_PAYMENT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_key: currentKey, email: emailVal }),
+            signal: ctrl.signal
+          });
+          data = await resp.json();
+        } finally {
+          clearTimeout(timer);
+        }
         if (data && data.confirmation_url) {
           window.location.href = data.confirmation_url;
           return;
