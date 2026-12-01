@@ -220,6 +220,16 @@
     h1 { font-size: 28px; }
   }
 </style>
+
+<style id="legal-css">
+.consent-row.legal-invalid{outline:2px solid #f87171;outline-offset:4px;border-radius:8px}
+.legal-consent-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.legal-consent-links a:hover{color:#93c5fd}
+.legal-links-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;opacity:.85;margin-top:10px}
+.legal-links-row a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.legal-full{margin-top:12px!important}
+.legal-full a{color:#93c5fd;text-decoration:underline}
+</style>
 </head>
 <body>
 
@@ -428,6 +438,13 @@
       <button type="button" onclick="openModal('privacyModal')">Политика обработки ПДн (152-ФЗ)</button>
     </div>
   </div>
+
+      <div class="legal-links-row" id="legal-links">
+        <a href="/legal/oferta.html" target="_blank" rel="noopener">Публичная оферта</a>
+        <a href="/legal/payment.html" target="_blank" rel="noopener">Оплата и доставка</a>
+        <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>
+        <a href="/legal/consent.html" target="_blank" rel="noopener">Согласие на обработку данных</a>
+      </div>
 </footer>
 
 <!-- Checkout Modal -->
@@ -446,10 +463,10 @@
     </div>
 
     <label class="consent-row">
-      <input type="checkbox" id="consentBox" checked onchange="document.getElementById('confirmPayBtn').disabled = !this.checked">
-      <span>Я принимаю условия <button type="button" class="link-btn" onclick="openModal('ofertaModal')">Публичной оферты</button> и даю согласие на обработку персональных данных (e-mail для доставки материалов и чека) согласно <button type="button" class="link-btn" onclick="openModal('privacyModal')">Политике ПДн</button>.</span>
+      <input type="checkbox" id="consentBox" required onchange="var b=document.getElementById('confirmPayBtn');if(b)b.disabled=!this.checked;var w=this.closest('.consent-row');if(w){if(!this.checked)w.dataset.touched='1';w.classList.toggle('legal-invalid',!this.checked&&w.dataset.touched==='1');}">
+      <span class="legal-consent-links"><span style="color:#93c5fd;font-weight:700">*</span> Я принимаю условия <a href="/legal/oferta.html" target="_blank" rel="noopener">Публичной оферты</a> и <a href="/legal/payment.html" target="_blank" rel="noopener">условия оплаты и доставки</a>, даю <a href="/legal/consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> согласно <a href="/legal/privacy.html" target="_blank" rel="noopener">Политике обработки персональных данных</a>.</span>
     </label>
-    <button type="button" id="confirmPayBtn" class="btn btn-primary" style="width:100%; padding:15px; font-size:16px;" onclick="goToPayment()">Перейти к оплате (Карта РФ / СБП)</button>
+    <button type="button" id="confirmPayBtn" class="btn btn-primary" style="width:100%; padding:15px; font-size:16px;" onclick="goToPayment()" disabled>Перейти к оплате (Карта РФ / СБП)</button>
     <button type="button" class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="closeModal('checkoutModal')">Вернуться к витрине</button>
   </div>
 </div>
@@ -457,7 +474,7 @@
 <!-- Legal Modals -->
 <div class="modal-backdrop" id="ofertaModal" onclick="if(event.target===this)closeModal('ofertaModal')">
   <div class="modal">
-    <h3>Публичная оферта сайта popovfinance.ru</h3>
+    <h3>Публичная оферта сайта popovfinance.ru</h3><p class="legal-full" legal-full-href="/legal/oferta.html"><a href="/legal/oferta.html" target="_blank" rel="noopener">Полный текст оферты с реквизитами, порядком возврата и ответственностью →</a></p>
     <p>1. Настоящий документ является официальным предложением (публичной офертой) Андрея Попова (далее — Исполнитель), размещённым по адресу <code>https://popovfinance.ru/products/</code>, заключить договор предоставления простого (неисключительного) доступа к цифровым информационно-методическим материалам.</p>
     <p>2. Акцептом оферты признаётся 100% оплата выбранного цифрового комплекта на сайте <code>https://popovfinance.ru/products/</code>. Исполнение обязательства осуществляется автоматически путём направления файлов комплекта (.pdf, .xlsx, .docx, .mp4) на адрес электронной почты, указанный Заказчиком перед оплатой.</p>
     <p>3. Материалы предназначены для самостоятельного профессионального использования, носят прикладной методический характер и не являются индивидуальной инвестиционной рекомендацией. Контакт поддержки по вопросам доставки материалов: <code>79653246431@ya.ru</code>.</p>
@@ -467,7 +484,7 @@
 
 <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
   <div class="modal">
-    <h3>Политика обработки персональных данных (152-ФЗ) — popovfinance.ru</h3>
+    <h3>Политика обработки персональных данных (152-ФЗ) — popovfinance.ru</h3><p class="legal-full" legal-full-href="/legal/privacy.html"><a href="/legal/privacy.html" target="_blank" rel="noopener">Полный текст политики: состав данных, сроки, права субъекта →</a></p>
     <p>1. Оператор осуществляет обработку адреса электронной почты Пользователя сайта <code>https://popovfinance.ru</code> строго в целях исполнения договора публичной оферты: направления оплаченных цифровых материалов и кассового чека в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
     <p>2. Реквизиты банковских карт и платежей СБП вводятся исключительно на защищённой странице платёжного оператора (Robokassa / ЮKassa) и сайту <code>popovfinance.ru</code> не передаются.</p>
     <p>3. Хранение и обработка данных осуществляются с использованием баз данных на территории РФ. Запрос на уточнение или удаление данных направляется в свободной форме на <code>79653246431@ya.ru</code>.</p>
