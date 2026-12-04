@@ -283,6 +283,18 @@
     <h2>Выберите практикум под вашу текущую задачу</h2>
     <p class="sec-sub">Каждый продукт решает одну конкретную управленческую задачу за один вечер. Все таблицы открыты для редактирования, без подписок и скрытых доплат.</p>
 
+    <div id="salesClosedNotice" style="margin:22px 0 4px; padding:18px 20px; border-radius:14px; border:1px solid #b45309; background:#2a1c07; color:#fde3b0; display:flex; gap:14px; align-items:flex-start;">
+      <div aria-hidden="true" style="font-size:20px; line-height:1.2;">⏳</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:4px;">Приём оплаты временно приостановлен</div>
+        <div style="font-size:14px; line-height:1.55;">
+          Подключаем и проверяем платёжный сервис. Карточки и описания практикумов остаются на месте,
+          кнопки покупки снова заработают, как только оплата будет подтверждена. Спасибо за понимание.
+        </div>
+      </div>
+    </div>
+    <style>#salesClosedNotice.flash{animation:scflash 1.2s ease 2}@keyframes scflash{50%{border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.25)}}</style>
+
     <div class="prod-list">
 
       <!-- PRODUCT 4 (Entry hit) -->
@@ -303,7 +315,7 @@
         <div class="prod-buy-col">
           <div class="prod-price">1 690 ₽</div>
           <div class="prod-subnote">Мгновенный доступ к 3 файлам</div>
-          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('p4')">Купить за 1 690 ₽</button>
+          <button class="btn btn-primary" style="width:100%;" disabled title="Приём оплаты временно приостановлен" onclick="openCheckout('p4')">Оплата временно недоступна</button>
         </div>
       </article>
 
@@ -325,7 +337,7 @@
         <div class="prod-buy-col">
           <div class="prod-price">1 990 ₽</div>
           <div class="prod-subnote">Мгновенный доступ к 3 файлам</div>
-          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('p1')">Купить за 1 990 ₽</button>
+          <button class="btn btn-primary" style="width:100%;" disabled title="Приём оплаты временно приостановлен" onclick="openCheckout('p1')">Оплата временно недоступна</button>
         </div>
       </article>
 
@@ -347,7 +359,7 @@
         <div class="prod-buy-col">
           <div class="prod-price">2 190 ₽</div>
           <div class="prod-subnote">Мгновенный доступ к 3 файлам</div>
-          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('p5')">Купить за 2 190 ₽</button>
+          <button class="btn btn-primary" style="width:100%;" disabled title="Приём оплаты временно приостановлен" onclick="openCheckout('p5')">Оплата временно недоступна</button>
         </div>
       </article>
 
@@ -369,7 +381,7 @@
         <div class="prod-buy-col">
           <div class="prod-price">2 900 ₽</div>
           <div class="prod-subnote">Мгновенный доступ к файлам</div>
-          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('p2')">Купить за 2 900 ₽</button>
+          <button class="btn btn-primary" style="width:100%;" disabled title="Приём оплаты временно приостановлен" onclick="openCheckout('p2')">Оплата временно недоступна</button>
         </div>
       </article>
 
@@ -391,7 +403,7 @@
         <div class="prod-buy-col">
           <div class="prod-price">3 490 ₽</div>
           <div class="prod-subnote">Мгновенный доступ к 3 файлам</div>
-          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('p3')">Купить за 3 490 ₽</button>
+          <button class="btn btn-primary" style="width:100%;" disabled title="Приём оплаты временно приостановлен" onclick="openCheckout('p3')">Оплата временно недоступна</button>
         </div>
       </article>
 
@@ -416,7 +428,8 @@
         <div class="old-sum">Сумма по отдельности: 12 260 ₽</div>
         <div class="bundle-price">7 900 ₽</div>
         <div class="save-pill">Экономия 35% · Разовый платёж</div>
-        <button class="btn btn-primary" style="width:100%; font-size:16px; padding:15px;" onclick="openCheckout('bundle')">Забрать все 5 продуктов</button>
+        <button class="btn btn-primary" style="width:100%; font-size:16px; padding:15px;" disabled title="Приём оплаты временно приостановлен" onclick="openCheckout('bundle')">Оплата временно недоступна</button>
+        <div style="margin-top:10px; font-size:12.5px; line-height:1.5; color:var(--body, #94a3b8);">Приём оплаты временно приостановлен — подключаем платёжный сервис.</div>
       </div>
     </div>
 
@@ -537,8 +550,22 @@
   // Например: "https://api.popovfinance.ru/api/create-payment"
   var API_CREATE_PAYMENT_URL = "";
 
+  // Продажи закрыты, пока оплата на стороне Robokassa не подтверждена.
+  // Чтобы открыть: поставить true (и только после успешного тестового платежа).
+  var SALES_OPEN = false;
+  var SALES_CLOSED_TEXT = 'Приём оплаты временно приостановлен: подключаем платёжный сервис. '
+    + 'Мы уже работаем над этим — загляните сюда через несколько дней.';
+
+  function showSalesClosed() {
+    var box = document.getElementById('salesClosedNotice');
+    if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.classList.add('flash'); }
+    var msg = document.getElementById('chkErr');
+    if (msg) { msg.textContent = SALES_CLOSED_TEXT; msg.style.display = 'block'; }
+  }
+
   var currentKey = 'bundle';
   function openCheckout(key) {
+    if (!SALES_OPEN) { showSalesClosed(); return; }
     currentKey = key;
     var item = PRODUCTS[key];
     document.getElementById('chkTitle').textContent = item.title;
@@ -556,6 +583,7 @@
   }
 
   async function goToPayment() {
+    if (!SALES_OPEN) { showSalesClosed(); return; }
     if (!document.getElementById('consentBox').checked) return;
     var emailVal = (document.getElementById('buyerEmail').value || '').trim();
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
