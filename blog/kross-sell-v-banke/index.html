@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кросс-продажи в банке: 3 сценария роста на действующей базе</title>
+<meta name="description" content="Почему продавать действующей базе дешевле, чем привлекать новых: 3 сценария кросс-продаж в банке, расчёт эффекта на конверсию и выручку, типичные ошибки.">
+<link rel="canonical" href="https://popovfinance.ru/blog/kross-sell-v-banke/">
+<meta name="theme-color" content="#1a3d6d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://popovfinance.ru/blog/kross-sell-v-banke/">
+<meta property="og:site_name" content="popovfinance.ru">
+<meta property="og:title" content="Кросс-продажи в банке: 3 сценария роста на действующей базе">
+<meta property="og:description" content="3 сценария кросс-продаж с расчётом эффекта на конверсию и выручку, и типичные ошибки.">
+<meta property="og:image" content="https://popovfinance.ru/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://popovfinance.ru/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://popovfinance.ru/" },
+        { "@type": "ListItem", "position": 2, "name": "Блог", "item": "https://popovfinance.ru/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Кросс-продажи в банке", "item": "https://popovfinance.ru/blog/kross-sell-v-banke/" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Кросс-продажи в банке: 3 сценария роста на действующей базе",
+      "description": "3 сценария кросс-продаж с расчётом эффекта на конверсию и выручку, и типичные ошибки.",
+      "image": "https://popovfinance.ru/img/og-image.jpg",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "ru",
+      "author": { "@type": "Person", "name": "Андрей Попов", "url": "https://popovfinance.ru/" },
+      "publisher": { "@type": "Person", "name": "Андрей Попов", "url": "https://popovfinance.ru/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://popovfinance.ru/blog/kross-sell-v-banke/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Что такое кросс-продажи в банке?", "acceptedAnswer": { "@type": "Answer", "text": "Кросс-продажи — продажа дополнительного продукта действующему клиенту: страховка, вклад, кредит, подписка, второй платёжный продукт. Дешевле привлечения, потому что банк уже знает клиента и не платит за контакт." } },
+        { "@type": "Question", "name": "Какой эффект дают кросс-продажи?", "acceptedAnswer": { "@type": "Answer", "text": "Практика: поднятие доли клиентов со вторым продуктом с 20% до 35–40% даёт прирост выручки на базе 10–25% и одновременно снижает отток, так как у клиента больше точек удержания." } },
+        { "@type": "Question", "name": "Какие каналы кросс-продаж работают лучше?", "acceptedAnswer": { "@type": "Answer", "text": "Лучше всего работают контекстные предложения внутри продукта (момент в потребности — момент транзакции) и персональные рекомендации в приложении. Холодный контакт-центр и массовые рассылки дают конверсию в разы ниже." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --bg:#fff; --bg-alt:#f4f6f9; --ink:#18212f; --ink-2:#465264; --muted:#647184; --accent:#1a3d6d; --accent-hover:#122c50; --line:#dde3ec; --line-strong:#c6d0de; --radius:10px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.68; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.site .head-in { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 16px; color: var(--ink); }
+  .brand span { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  header.site nav a { font-size: 14px; color: var(--ink-2); margin-left: 18px; text-decoration: none; }
+  header.site nav a:hover { color: var(--accent); text-decoration: none; }
+  .btn { display: inline-flex; padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600; background: var(--accent); color: #fff !important; text-decoration: none !important; }
+  .btn:hover { background: var(--accent-hover); }
+  article { padding: 48px 0 24px; }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .lead { font-size: 19px; color: var(--ink-2); margin-bottom: 8px; }
+  .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+  h2 { font-size: 26px; line-height: 1.3; letter-spacing: -0.01em; margin: 40px 0 14px; }
+  p { margin-bottom: 16px; color: var(--ink-2); }
+  article p strong, article li strong { color: var(--ink); }
+  ul, ol { margin: 0 0 18px 24px; color: var(--ink-2); }
+  li { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-alt); color: var(--ink); font-weight: 600; }
+  td { color: var(--ink-2); background: #fff; }
+  .note { background: var(--bg-alt); border-left: 3px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 22px 0; font-size: 15.5px; color: var(--ink-2); }
+  .cta { background: var(--accent); color: #fff; border-radius: 14px; padding: 32px 30px; margin: 40px 0 16px; }
+  .cta h2 { color: #fff; margin-top: 0; font-size: 22px; }
+  .cta p { color: #c9d6ea; }
+  .cta .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .cta .btn { background: #fff; color: var(--accent) !important; }
+  .cta .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.5); color: #fff !important; }
+  .related { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+  .related h2 { font-size: 20px; margin: 0 0 12px; }
+  .related ul { list-style: none; margin: 0; padding: 0; }
+  .related li { margin-bottom: 10px; }
+  footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 28px 0; font-size: 13.5px; color: var(--muted); margin-top: 40px; }
+  .foot-in { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  footer nav a { margin: 0 0 0 16px; color: var(--ink-2); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="/">Андрей Попов<span>Продуктовая стратегия и доходность финансового бизнеса</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="/">Главная</a>
+      <a href="/products/">Практикумы</a>
+      <a href="/free-materials/">Бесплатно</a>
+      <a href="/blog/">Блог</a>
+    </nav>
+    <a class="btn" href="/#contact">Обсудить задачу</a>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+
+  <div class="kicker">Кросс-продажи</div>
+  <h1>Кросс-продажи в банке: 3 сценария роста на действующей базе</h1>
+  <p class="lead">Почему продавать действующим клиентам дешевле, чем привлекать новых, и как посчитать эффект до запуска кампании.</p>
+  <div class="meta">Андрей Попов · 9 декабря 2026 · 6 минут чтения</div>
+
+  <p>Привлечение нового клиента в рознице стоит 900–3 000 ₽ и выше. Продажа второго продукта действующему клиенту — контакт почти бесплатный: у вас есть его канал связи, история поведения и повод для оффера. При этом <strong>клиент со вторым продуктом оттока вдвое ниже</strong>: у него больше точек удержания.</p>
+
+  <p>Ниже — три сценария, которые дают измеримый эффект за 1–2 квартала.</p>
+
+  <h2>Почему база — главный резерв выручки</h2>
+  <p>Доля клиентов со вторым продуктом у топ-банков — 40–60%, у средних игроков — 15–25%. Эта разница — не «плохие продажи», а несобранный резерв. Примерная арифметика на базе 1 млн клиентов:</p>
+  <table>
+    <tr><th>Показатель</th><th>Сейчас</th><th>Цель через 2 квартала</th></tr>
+    <tr><td>Клиентов со 2+ продуктами</td><td>220 000 (22%)</td><td>350 000 (35%)</td></tr>
+    <tr><td>Средний доход на клиента в месяц</td><td>140 ₽</td><td>168 ₽ (+20%)</td></tr>
+    <tr><td>Дополнительная выручка в год</td><td>—</td><td>≈ 400 млн ₽</td></tr>
+    <tr><td>Стоимость кампании</td><td>—</td><td>30–60 млн ₽ (офферы + коммуникации)</td></tr>
+  </table>
+  <p>Цифры иллюстративные, но порядок величин типичный: <strong>ROI кросс-продаж почти всегда выше, чем у нового привлечения</strong>.</p>
+
+  <h2>Сценарий 1. Контекстный оффер в момент потребности</h2>
+  <p>Самый эффективный формат: предложение появляется в момент, когда у клиента уже есть потребность.</p>
+  <ul>
+    <li><strong>Момент транзакции:</strong> после крупной покупки — оффер рассрочки, кэшбэка по категории или страхования.</li>
+    <li><strong>Момент остатка:</strong> при росте остатка на счёте — вклад или накопительный счёт.</li>
+    <li><strong>Момент жизненного события:</strong> зарплата, перевод, поездка — сопутствующий продукт.</li>
+  </ul>
+  <p><strong>Как считать:</strong> конверсия оффера 4–12%, средний доход с конверсии × число показов = эффект. Считайте uplift относительно контрольной группы — без неё вы не отличите продажу от «и так бы купили».</p>
+
+  <h2>Сценарий 2. Персональная рекомендация в приложении</h2>
+  <p>ML-рекомендации на основе поведения: «вы часто платите в этой категории — карта с повышенным кэшбэком», «у вас нет вклада, а остаток стабилен». Работает лучше массовых баннеров в разы, потому что оффер персонален и не требует нового канала.</p>
+  <ul>
+    <li><strong>Метрики:</strong> CTR рекомендации → конверсия → доход на показ.</li>
+    <li><strong>Ориентиры:</strong> персонализированные офферы дают конверсию в 2–5 раз выше баннерной ротации.</li>
+    <li><strong>Условие:</strong> нужен хотя бы простой сегмент по поведению — иначе «персонализация» вырождается в «ротацию».</li>
+  </ul>
+
+  <h2>Сценарий 3. Программный кросс-путь (вместо точечных офферов)</h2>
+  <p>Вместо разовых кампаний — выстроенный путь: клиент получает второй продукт по логике «первая карта → через 60 дней оффер второго продукта → через 90 дней — страховка/подписка». Это управляемая воронка с плановой конверсией, а не набор разовых акций.</p>
+  <ul>
+    <li><strong>Плюс:</strong> прогнозируемость — вы знаете, сколько клиентов входит в путь каждый месяц.</li>
+    <li><strong>Плюс:</strong> эффект накапливается: каждый следующий продукт повышает удержание.</li>
+    <li><strong>Минус:</strong> нужна дисциплина коммуникаций, иначе клиент получит 5 офферов за неделю и отключит уведомления.</li>
+  </ul>
+
+  <div class="note"><strong>Правило частоты:</strong> не более 2–3 кросс-офферов в месяц на клиента и только один канал за раз (push ИЛИ sms ИЛИ звонок). Перекрытие каналов убивает конверсию и репутацию коммуникаций.</div>
+
+  <h2>3 ошибки, которые съедают эффект</h2>
+  <ol>
+    <li><strong>Нет контрольной группы.</strong> Без неё вы не измерите uplift: часть продаж была бы и так. Всегда выделяйте 5–10% базы в holdout.</li>
+    <li><strong>Оффер «для всех».</strong> Страховка клиенту, у которого уже есть полис, или вклад при нулевом балансе — негатив. Сегментируйте хотя бы по 3 признакам.</li>
+    <li><strong>Нет владельца P&amp;L кросс-продаж.</strong> Если доход от кросс-продаж не закреплён за конкретным владельцем, он рассыпается между службами и не растёт.</li>
+  </ol>
+
+  <h2>Как запустить за 30 дней</h2>
+  <ol>
+    <li>Определите 2–3 продукта с лучшей маржой и их целевую аудиторию по поведению.</li>
+    <li>Соберите простой сегмент (правила, не ML) и оффер с выгодой для клиента, а не только для банка.</li>
+    <li>Запустите A/B с контрольной группой 10% на одном канале.</li>
+    <li>Считайте конверсию, доход на показ и effect на отток через 60 дней.</li>
+    <li>Масштабируйте победивший оффер, проигравший — пересоберите.</li>
+  </ol>
+
+  <div class="cta">
+    <h2>Собрать программу кросс-продаж</h2>
+    <p>Скачайте 3 готовых сценария кросс-продаж бесплатно — или откройте практикум с расчётом эффекта на вашу базу.</p>
+    <div class="row">
+      <a class="btn" href="/free-materials/">Скачать 3 сценария</a>
+      <a class="btn ghost" href="/products/">Практикум по кросс-продажам</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>Читайте также</h2>
+    <ul>
+      <li><a href="/blog/unit-economika-banka/">Юнит-экономика банка: как считать и где ошибаются</a></li>
+      <li><a href="/blog/pnl-produkta/">P&amp;L продукта: как вывести убыточный продукт в прибыль</a></li>
+      <li><a href="/blog/ai-v-banke/">AI в банке: куда инвестировать и с чего начать</a></li>
+    </ul>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>© Андрей Попов · popovfinance.ru</div>
+    <nav aria-label="Навигация в подвале">
+      <a href="/products/">Практикумы</a>
+      <a href="/free-materials/">Бесплатные материалы</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contact">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

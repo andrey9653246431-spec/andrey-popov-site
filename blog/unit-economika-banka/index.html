@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юнит-экономика банка: как считать и где ошибаются</title>
+<meta name="description" content="Формула unit-экономики на примере банковского продукта: какие затраты включать, как считать CAC и маржу, 5 типичных ошибок и ориентиры здоровой юнит-экономики.">
+<link rel="canonical" href="https://popovfinance.ru/blog/unit-economika-banka/">
+<meta name="theme-color" content="#1a3d6d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://popovfinance.ru/blog/unit-economika-banka/">
+<meta property="og:site_name" content="popovfinance.ru">
+<meta property="og:title" content="Юнит-экономика банка: как считать и где ошибаются">
+<meta property="og:description" content="Формула unit-экономики на примере банковского продукта: затраты, CAC, маржа, 5 ошибок и ориентиры здоровой экономики.">
+<meta property="og:image" content="https://popovfinance.ru/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://popovfinance.ru/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://popovfinance.ru/" },
+        { "@type": "ListItem", "position": 2, "name": "Блог", "item": "https://popovfinance.ru/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Юнит-экономика банка", "item": "https://popovfinance.ru/blog/unit-economika-banka/" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Юнит-экономика банка: как считать и где ошибаются",
+      "description": "Формула unit-экономики на примере банковского продукта: затраты, CAC, маржа, 5 ошибок и ориентиры здоровой экономики.",
+      "image": "https://popovfinance.ru/img/og-image.jpg",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "ru",
+      "author": { "@type": "Person", "name": "Андрей Попов", "url": "https://popovfinance.ru/" },
+      "publisher": { "@type": "Person", "name": "Андрей Попов", "url": "https://popovfinance.ru/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://popovfinance.ru/blog/unit-economika-banka/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Какая формула unit-экономики в банке?", "acceptedAnswer": { "@type": "Answer", "text": "Unit-экономика = (доходы на юнит − переменные затраты на юнит) ÷ юнит. Юнит — это клиент, счёт или продуктовый сегмент; доходы — процентная маржа, комиссии, остатки, переменные затраты — привлечение (CAC), обслуживание, выплаты по программе лояльности, себестоимость поддержки." } },
+        { "@type": "Question", "name": "Какая маржинальность юнит-экономики считается здоровой?", "acceptedAnswer": { "@type": "Answer", "text": "Для большинства розничных продуктов ориентир — конtribution margin (после переменных, до фиксированных) выше 20–30% и окупаемость CAC (LTV/CAC) от 3 и выше. Точные пороги зависят от канала и срока жизни клиента." } },
+        { "@type": "Question", "name": "Считать ли юнит-экономику на когорте или в среднем?", "acceptedAnswer": { "@type": "Answer", "text": "Считать на когорте: среднее по всему портфелю размывает разницу между каналами и месяцами привлечения. Когортный срез показывает, какой канал реально окупается, а какой маскируется на общем фоне." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --bg:#fff; --bg-alt:#f4f6f9; --ink:#18212f; --ink-2:#465264; --muted:#647184; --accent:#1a3d6d; --accent-hover:#122c50; --line:#dde3ec; --line-strong:#c6d0de; --radius:10px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.68; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.site .head-in { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 16px; color: var(--ink); }
+  .brand span { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  header.site nav a { font-size: 14px; color: var(--ink-2); margin-left: 18px; text-decoration: none; }
+  header.site nav a:hover { color: var(--accent); text-decoration: none; }
+  .btn { display: inline-flex; padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600; background: var(--accent); color: #fff !important; text-decoration: none !important; }
+  .btn:hover { background: var(--accent-hover); }
+  article { padding: 48px 0 24px; }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .lead { font-size: 19px; color: var(--ink-2); margin-bottom: 8px; }
+  .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+  h2 { font-size: 26px; line-height: 1.3; letter-spacing: -0.01em; margin: 40px 0 14px; }
+  h3 { font-size: 20px; margin: 28px 0 10px; }
+  p { margin-bottom: 16px; color: var(--ink-2); }
+  article p strong, article li strong { color: var(--ink); }
+  ul, ol { margin: 0 0 18px 24px; color: var(--ink-2); }
+  li { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-alt); color: var(--ink); font-weight: 600; }
+  td { color: var(--ink-2); background: #fff; }
+  .note { background: var(--bg-alt); border-left: 3px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 22px 0; font-size: 15.5px; color: var(--ink-2); }
+  .cta { background: var(--accent); color: #fff; border-radius: 14px; padding: 32px 30px; margin: 40px 0 16px; }
+  .cta h2 { color: #fff; margin-top: 0; font-size: 22px; }
+  .cta p { color: #c9d6ea; }
+  .cta .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .cta .btn { background: #fff; color: var(--accent) !important; }
+  .cta .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.5); color: #fff !important; }
+  .related { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+  .related h2 { font-size: 20px; margin: 0 0 12px; }
+  .related ul { list-style: none; margin: 0; padding: 0; }
+  .related li { margin-bottom: 10px; }
+  footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 28px 0; font-size: 13.5px; color: var(--muted); margin-top: 40px; }
+  .foot-in { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  footer nav a { margin: 0 0 0 16px; color: var(--ink-2); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="/">Андрей Попов<span>Продуктовая стратегия и доходность финансового бизнеса</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="/">Главная</a>
+      <a href="/products/">Практикумы</a>
+      <a href="/free-materials/">Бесплатно</a>
+      <a href="/blog/">Блог</a>
+    </nav>
+    <a class="btn" href="/#contact">Обсудить задачу</a>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+
+  <div class="kicker">Unit-экономика</div>
+  <h1>Юнит-экономика банка: как считать и где ошибаются</h1>
+  <p class="lead">Разбираем формулу на реальном банковском продукте: какие доходы и затраты включать, чем считать юнит и почему «средняя» юнит-экономика врёт.</p>
+  <div class="meta">Андрей Попов · 9 декабря 2026 · 7 минут чтения</div>
+
+  <p>Юнит-экономика — это ответ на простой вопрос: <strong>зарабатывает ли бизнес на одном клиенте или на одном продукте</strong>, с учётом всех затрат на его привлечение и обслуживание. В банках и финтехе этот вопрос сложнее, чем в обычном e-commerce: у продукта несколько источников дохода, затраты размазаны между службами, а клиент приносит деньги не сразу и не с одного продукта.</p>
+
+  <p>Ниже — как считать unit-экономику так, чтобы по ней можно было принимать решения, а не делать красивую таблицу для отчётности.</p>
+
+  <h2>Что считать юнитом</h2>
+  <p>Юнит выбирают под задачу решения. Три типовых варианта:</p>
+  <ul>
+    <li><strong>Клиент</strong> — для решений о бюджете на привлечение и удержание. Самый частый выбор для розницы.</li>
+    <li><strong>Продукт</strong> — для решения «закрывать ли продукт или пересобирать»: карта, вклад, кредит, подписка.</li>
+    <li><strong>Сегмент</strong> — для решений о таргетинге: массовый сегмент, Премиум, МСБ.</li>
+  </ul>
+  <p>Ошибка номер один — считать юнит «на глаз»: например, карту, но не считать клиента с двумя картами дважды. Сразу зафиксируйте правило: <em>юнит = клиент с продуктом</em>, а продукт — атрибут клиента.</p>
+
+  <h2>Формула: что в доходах, что в затратах</h2>
+  <p>Базовая формула:</p>
+  <div class="note"><strong>Unit-экономика = (Доходы на юнит − Переменные затраты на юнит) ÷ Юнит</strong><br>
+  Всё, что растёт вместе с количеством юнитов, — переменное. Всё, что не растёт (ИТ-платформа, офис, фиксированный штат), — фиксированное и в юнит-экономику не входит (оно разбирается отдельно — в P&amp;L продукта).</div>
+
+  <table>
+    <tr><th>Доходы</th><th>Переменные затраты</th></tr>
+    <tr><td>Процентная маржа (спред по остаткам и кредитам)</td><td>CAC: маркетинг + продажи + бонусы агентам</td></tr>
+    <tr><td>Комиссии (эквайринг, смс, сервисные)</td><td>Выплаты по программе лояльности и кэшбэку</td></tr>
+    <tr><td>Доход от остатков на счёте (межбанковский риск)</td><td>Себестоимость обслуживания: поддержка, почта, SMS-рассылки</td></tr>
+    <tr><td>Кросс-продажи, навязанные продукты (доля дохода юнита)</td><td>Потери по мошенничеству, возвраты, штрафы регулятора</td></tr>
+    <tr><td>Штрафы и пени (осторожно: нестабильный доход)</td><td>Расход на партнёрские комиссии и платёжный роуминг</td></tr>
+  </table>
+
+  <p>Отдельно вынесите <strong>доход от удержания</strong>: если клиент уходит через 8 месяцев, а вы считаете на 24 — юнит-экономика будет красивой и фальшивой. Считайте на фактическом сроке жизни (average lifetime), а не на плановом.</p>
+
+  <h2>Пример: карточный продукт</h2>
+  <p>Упрощённый расчёт на одном клиенте за первый год:</p>
+  <table>
+    <tr><th>Статья</th><th>₽ на клиента</th></tr>
+    <tr><td>Процентная маржа по остаткам</td><td>+2 400</td></tr>
+    <tr><td>Комиссии эквайринга (доля клиента)</td><td>+1 100</td></tr>
+    <tr><td>Кросс-продажи (доля конверсии)</td><td>+900</td></tr>
+    <tr><td>Кэшбэк и лояльность</td><td>−800</td></tr>
+    <tr><td>CAC (маркетинг + продажи)</td><td>−1 500</td></tr>
+    <tr><td>Обслуживание (поддержка, смс, доставка)</td><td>−600</td></tr>
+    <tr><td><strong>Итого contribution margin</strong></td><td><strong>+1 500 ₽/год</strong></td></tr>
+  </table>
+  <p>При LTV 4 500 ₽ и CAC 1 500 ₽ отношение LTV/CAC = 3 — экономика здоровая. Но если кэшбэк вырос на 300 ₽, а кросс-продажи не выросли — маржа падает вдвое. Именно поэтому юнит-экономику считают <strong>по статьям, а не одним числом</strong>: одно число не показывает, куда бить.</p>
+
+  <h2>5 ошибок, из-за которых расчёт врёт</h2>
+  <ol>
+    <li><strong>CAC без удержания.</strong> Считали только привлечение, забыли про welcome-бонусы, активационные кэшбэки и звонки контакт-центра в первые 30 дней. Добавьте 10–25% к «сухому» CAC.</li>
+    <li><strong>Фиксированные затраты в переменных.</strong> Зарплата аналитика, который обслуживает 5 продуктов, — не переменная. Иначе закроете продукт, который реально прибылен.</li>
+    <li><strong>Gross вместо net.</strong> Доход по ставке 24% без учёта резервов, налога и стоимости риска — gross. Сравнивайте всегда net.</li>
+    <li><strong>Среднее вместо когорты.</strong> Мартовская когорта из таргета и январская из партнёрского трафика — разная экономика. Среднее размоет и канал, и проблему.</li>
+    <li><strong>Один срез вместо динамики.</strong> Юнит-экономика должна пересчитываться ежемесячно: она реагирует на ставки, себестоимость привлечения и поведение базы.</li>
+  </ol>
+
+  <h2>Какая маржинальность считается здоровой</h2>
+  <p>Ориентиры из практики (для розничных банковских продуктов, первый год жизни клиента):</p>
+  <ul>
+    <li><strong>Contribution margin</strong> (после переменных, до фиксированных) — выше 20–30%;</li>
+    <li><strong>LTV/CAC</strong> — от 3 и выше; ниже 2 — пересбирать канал или продукт;</li>
+    <li><strong>Окупаемость CAC</strong> — в пределах 12–18 месяцев для розницы, до 24 для Премиум-сегмента;</li>
+    <li><strong>Доля клиентов с отрицательной юнит-экономикой</strong> — не больше 15–20% базы, иначе портфель «точит» маржу.</li>
+  </ul>
+  <p>Это не догмы: у подписочных продуктов маржа выше, у кредитных — ниже из-за резервов. Важен не абсолют, а <strong>тренд и разброс по каналам</strong>.</p>
+
+  <h2>Что делать с результатом</h2>
+  <p>Юнит-экономика нужна не для отчёта, а для трёх решений: <strong>куда вкладывать в привлечение</strong> (каналы с лучшим LTV/CAC), <strong>что пересобирать в продукте</strong> (статьи с отрицательной маржой), <strong>кого удерживать в первую очередь</strong> (когорты с высокой маржой, но риском оттока).</p>
+
+  <div class="cta">
+    <h2>Посчитать юнит-экономику своего продукта</h2>
+    <p>Скачайте бесплатный калькулятор CAC — или откройте практикум «Юнит-экономика за 60 минут» с готовой моделью для финтех-продукта.</p>
+    <div class="row">
+      <a class="btn" href="/free-materials/">Скачать калькулятор CAC</a>
+      <a class="btn ghost" href="/products/">Практикум по unit-экономике</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>Читайте также</h2>
+    <ul>
+      <li><a href="/blog/cac-v-banke/">CAC в банке: как считать стоимость привлечения клиента</a></li>
+      <li><a href="/blog/pnl-produkta/">P&amp;L продукта: как вывести убыточный продукт в прибыль</a></li>
+      <li><a href="/blog/kross-sell-v-banke/">Кросс-продажи в банке: 3 сценария роста на действующей базе</a></li>
+    </ul>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>© Андрей Попов · popovfinance.ru</div>
+    <nav aria-label="Навигация в подвале">
+      <a href="/products/">Практикумы</a>
+      <a href="/free-materials/">Бесплатные материалы</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contact">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

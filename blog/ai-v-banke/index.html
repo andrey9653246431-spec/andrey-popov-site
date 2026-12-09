@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI в банке: куда инвестировать и с чего начать</title>
+<meta name="description" content="Где AI даёт P&L-эффект в банке — персонализация, анти-фрод, контакт-центр, — а где пилот ради пилота. Порядок инвестиций и критерии оценки пилота.">
+<link rel="canonical" href="https://popovfinance.ru/blog/ai-v-banke/">
+<meta name="theme-color" content="#1a3d6d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://popovfinance.ru/blog/ai-v-banke/">
+<meta property="og:site_name" content="popovfinance.ru">
+<meta property="og:title" content="AI в банке: куда инвестировать и с чего начать">
+<meta property="og:description" content="Где AI даёт P&L-эффект в банке, а где пилот ради пилота. Порядок инвестиций и критерии оценки.">
+<meta property="og:image" content="https://popovfinance.ru/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://popovfinance.ru/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://popovfinance.ru/" },
+        { "@type": "ListItem", "position": 2, "name": "Блог", "item": "https://popovfinance.ru/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "AI в банке", "item": "https://popovfinance.ru/blog/ai-v-banke/" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "AI в банке: куда инвестировать и с чего начать",
+      "description": "Где AI даёт P&L-эффект в банке, а где пилот ради пилота. Порядок инвестиций и критерии оценки.",
+      "image": "https://popovfinance.ru/img/og-image.jpg",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "ru",
+      "author": { "@type": "Person", "name": "Андрей Попов", "url": "https://popovfinance.ru/" },
+      "publisher": { "@type": "Person", "name": "Андрей Попов", "url": "https://popovfinance.ru/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://popovfinance.ru/blog/ai-v-banke/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Где AI даёт эффект в банке?", "acceptedAnswer": { "@type": "Answer", "text": "Наибольший P&L-эффект: персонализация офферов и рекомендаций (рост конверсии и удержания), анти-фрод (снижение потерь), контакт-центр (снижение стоимости обслуживания), скоринг (качество выдач). Меньше эффекта — в пилотах без привязки к метрике P&L." } },
+        { "@type": "Question", "name": "С чего начать внедрение AI в банке?", "acceptedAnswer": { "@type": "Answer", "text": "Начинать с одного use case с измеримой метрикой и владельцем P&L: например, персонализация кросс-продаж или снижение ложных срабатываний анти-фрода. Пилот — 8–12 недель, с контрольной группой и заранее согласованным порогом окупаемости." } },
+        { "@type": "Question", "name": "Как оценить AI-пилот?", "acceptedAnswer": { "@type": "Answer", "text": "По трём критериям: прирост целевой метрики к контрольной группе, стоимость запуска и поддержки модели, и план масштабирования с ROI. Пилот без holdout-группы и владельца метрики считается неуспешным по определению." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --bg:#fff; --bg-alt:#f4f6f9; --ink:#18212f; --ink-2:#465264; --muted:#647184; --accent:#1a3d6d; --accent-hover:#122c50; --line:#dde3ec; --line-strong:#c6d0de; --radius:10px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.68; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.site .head-in { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 16px; color: var(--ink); }
+  .brand span { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  header.site nav a { font-size: 14px; color: var(--ink-2); margin-left: 18px; text-decoration: none; }
+  header.site nav a:hover { color: var(--accent); text-decoration: none; }
+  .btn { display: inline-flex; padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600; background: var(--accent); color: #fff !important; text-decoration: none !important; }
+  .btn:hover { background: var(--accent-hover); }
+  article { padding: 48px 0 24px; }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .lead { font-size: 19px; color: var(--ink-2); margin-bottom: 8px; }
+  .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+  h2 { font-size: 26px; line-height: 1.3; letter-spacing: -0.01em; margin: 40px 0 14px; }
+  p { margin-bottom: 16px; color: var(--ink-2); }
+  article p strong, article li strong { color: var(--ink); }
+  ul, ol { margin: 0 0 18px 24px; color: var(--ink-2); }
+  li { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-alt); color: var(--ink); font-weight: 600; }
+  td { color: var(--ink-2); background: #fff; }
+  .note { background: var(--bg-alt); border-left: 3px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 22px 0; font-size: 15.5px; color: var(--ink-2); }
+  .cta { background: var(--accent); color: #fff; border-radius: 14px; padding: 32px 30px; margin: 40px 0 16px; }
+  .cta h2 { color: #fff; margin-top: 0; font-size: 22px; }
+  .cta p { color: #c9d6ea; }
+  .cta .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .cta .btn { background: #fff; color: var(--accent) !important; }
+  .cta .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.5); color: #fff !important; }
+  .related { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+  .related h2 { font-size: 20px; margin: 0 0 12px; }
+  .related ul { list-style: none; margin: 0; padding: 0; }
+  .related li { margin-bottom: 10px; }
+  footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 28px 0; font-size: 13.5px; color: var(--muted); margin-top: 40px; }
+  .foot-in { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  footer nav a { margin: 0 0 0 16px; color: var(--ink-2); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="/">Андрей Попов<span>Продуктовая стратегия и доходность финансового бизнеса</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="/">Главная</a>
+      <a href="/products/">Практикумы</a>
+      <a href="/free-materials/">Бесплатно</a>
+      <a href="/blog/">Блог</a>
+    </nav>
+    <a class="btn" href="/#contact">Обсудить задачу</a>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+
+  <div class="kicker">AI/ML</div>
+  <h1>AI в банке: куда инвестировать и с чего начать</h1>
+  <p class="lead">Разбираем, где AI реально даёт эффект в P&L, а где остаётся пилотом ради отчёта, и как выстроить порядок инвестиций.</p>
+  <div class="meta">Андрей Попов · 9 декабря 2026 · 6 минут чтения</div>
+
+  <p>«Внедрить AI» — плохая задача. Хорошая — «поднять конверсию кросс-продаж на 15%» или «снизить ложные срабатывания анти-фрода на 20%». <strong>Разница между проектом и пилотом — в метрике и владельце P&L.</strong> Ниже — карта use case'ов и порядок, в котором их имеет смысл покупать.</p>
+
+  <h2>Где AI даёт P&L-эффект в банке</h2>
+  <table>
+    <tr><th>Направление</th><th>Что внедряем</th><th>На какую метрику</th></tr>
+    <tr><td>Персонализация</td><td>Рекомендации продуктов, персональные офферы, индивидуальный кэшбэк</td><td>Конверсия оффера, доход на клиента, отток</td></tr>
+    <tr><td>Анти-фрод</td><td>Скоринг транзакций в реальном времени</td><td>Потери от мошенничества, ложные срабатывания</td></tr>
+    <tr><td>Контакт-центр</td><td>Ассистент оператора, авто-классификация обращений, IVR</td><td>Стоимость обслуживания, CSAT, скорость</td></tr>
+    <tr><td>Скоринг</td><td>Альтернативные данные, скоринг малого бизнеса</td><td>Доля одобренных × качество портфеля</td></tr>
+    <tr><td>Операции</td><td>Автоматизация документов, KYC, сверки</td><td>Трудозатраты, сроки обработки</td></tr>
+  </table>
+
+  <p>Наибольший и самый быстрый эффект для розничного банка обычно даёт <strong>персонализация на действующей базе</strong>: она бьёт сразу в две метрики — доход от кросс-продаж и удержание. Второе место — анти-фрод, где эффект считается напрямую в деньгах. Скоринг и документы — долгие проекты с инфраструктурной окупаемостью.</p>
+
+  <h2>Где эффекта нет</h2>
+  <ul>
+    <li><strong>Чат-бот «для галочки»</strong> без интеграции с реальными сценариями: клиент уходит в оператора на 2-м сообщении, а расходы на поддержку растут.</li>
+    <li><strong>Генеративный AI без контроля</strong> в клиентских коммуникациях: регулятор и репутация не прощают галлюцинации.</li>
+    <li><strong>Модель без данных и владельца</strong>: пилот построен, данных для продакшена нет, метрика не определена — проект «замирает».</li>
+    <li><strong>AI там, где достаточно правила</strong>: если сегментация решается SQL-запросом, дорогая модель не нужна.</li>
+  </ul>
+
+  <h2>Порядок инвестиций: 4 шага</h2>
+  <ol>
+    <li><strong>Выбрать один use case</strong> с измеримой метрикой и владельцем (не «команда ML», а продакт или владелец P&amp;L).</li>
+    <li><strong>Оценить данные:</strong> есть ли история, размеченные примеры, контрольная группа? Без данных пилот заранее провален.</li>
+    <li><strong>Провести пилот 8–12 недель</strong> с holdout-группой 5–10% и заранее согласованным порогом: прирост ≥ X — масштабируем.</li>
+    <li><strong>Посчитать окупаемость запуска:</strong> стоимость модели, интеграции и поддержки против годового эффекта. Только потом — масштаб.</li>
+  </ol>
+
+  <div class="note"><strong>Правило порога:</strong> согласуйте порог успеха ДО пилота. «Посмотрим, что выйдет» — главный способ потратить квартал и не получить ни решения, ни метрики.</div>
+
+  <h2>Критерии оценки пилота</h2>
+  <p>Три вопроса на защите:</p>
+  <ol>
+    <li><strong>Прирост к контрольной группе</strong> — а не «конверсия 8%», потому что без holdout неизвестно, сделал ли AI хоть что-то.</li>
+    <li><strong>Стоимость жизни модели</strong> — переобучение, дрейф данных, команда поддержки. Модель — не разовая покупка.</li>
+    <li><strong>План масштабирования</strong> — что меняется в проде: интеграции, комплаенс, объяснение решений (в банке модель обязана быть интерпретируемой).</li>
+  </ol>
+
+  <h2>С чего начать именно вам</h2>
+  <ul>
+    <li>Есть база и низкая доля кросс-продаж → <strong>персонализация офферов</strong> (быстрый старт, эффект за 1–2 квартала).</li>
+    <li>Растут потери от мошенничества → <strong>анти-фрод</strong> (прямой P&amp;L-эффект).</li>
+    <li>Дорогой контакт-центр → <strong>ассистент оператора и авто-классификация</strong>.</li>
+    <li>Нет ни данных, ни владельца метрики → сначала <strong>аналитическая база и сегментация</strong>, AI потом.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Оценить AI-кейс для вашего банка</h2>
+    <p>Скачайте чек-лист аудита персонализации (5 вопросов) — или обсудите пилот: определим use case, метрику и порог успеха.</p>
+    <div class="row">
+      <a class="btn" href="/free-materials/">Скачать чек-лист</a>
+      <a class="btn ghost" href="/#contact">Обсудить задачу</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>Читайте также</h2>
+    <ul>
+      <li><a href="/blog/kross-sell-v-banke/">Кросс-продажи в банке: 3 сценария роста на действующей базе</a></li>
+      <li><a href="/blog/unit-economika-banka/">Юнит-экономика банка: как считать и где ошибаются</a></li>
+      <li><a href="/blog/pnl-produkta/">P&amp;L продукта: как вывести убыточный продукт в прибыль</a></li>
+    </ul>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>© Андрей Попов · popovfinance.ru</div>
+    <nav aria-label="Навигация в подвале">
+      <a href="/products/">Практикумы</a>
+      <a href="/free-materials/">Бесплатные материалы</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contact">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
